@@ -30,9 +30,11 @@ Veriyi indirip CSV dosyalarını `data/raw/` klasörüne koyun (git'e dahil değ
 
 Bu sonuçlar sızıntı olmadığını **kanıtlamaz**; sadece bariz kaynakları eledim.
 
+- Makineye göre ayırma testi (70 makine eğitim, 30 yeni makine; 24 saat uyarı süreli hedef): yeni makinelerde PR-AUC 0,82, tanıdık makinelerde 0,78, yani model makine kimliğini ezberlemiyor. `age`/`model` sütunları çıkarılınca sonuç yaklaşık 0,02-0,03 düşüyor. Yüksek skorun en olası açıklaması, sentetik verinin arıza öncesi bozulmayı tutarlı kurallarla üretmiş olması; bu henüz kanıtlanmış değil.
+
 ## Yapılacaklar
 
-- [ ] Makineye göre ayırma testi (model makineleri ezberliyor mu?)
+- [x] Makineye göre ayırma testi (model makineleri ezberliyor mu?)
 - [ ] Eşik seçimi (yanlış alarm maliyeti vs kaçırılan arıza)
 - [ ] Kalibrasyon eğrisi
 - [ ] SHAP ile özellik katkısı
