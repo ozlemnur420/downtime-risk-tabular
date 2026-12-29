@@ -32,11 +32,33 @@ Bu sonuçlar sızıntı olmadığını **kanıtlamaz**; sadece bariz kaynakları
 
 - Makineye göre ayırma testi (70 makine eğitim, 30 yeni makine; 24 saat uyarı süreli hedef): yeni makinelerde PR-AUC 0,82, tanıdık makinelerde 0,78, yani model makine kimliğini ezberlemiyor. `age`/`model` sütunları çıkarılınca sonuç yaklaşık 0,02-0,03 düşüyor. Yüksek skorun en olası açıklaması, sentetik verinin arıza öncesi bozulmayı tutarlı kurallarla üretmiş olması; bu henüz kanıtlanmış değil.
 
+## Eşik seçimi ve kalibrasyon
+
+Hedef: 24 saat uyarı süreli pencere (t+24 ... t+48 saat). Aşağıdaki sonuçlar doğrulama döneminindir (Eylül-Ekim); test dönemi (Kasım-Aralık) henüz kullanılmadı.
+
+**Maliyet varsayımı (benim varsayımım, gerçek bir fabrikadan alınmadı):** kaçırılan arıza = 10, yanlış alarm = 1.
+
+| Durum | Maliyet |
+|---|---|
+| Hiç alarm vermemek (Eylül-Ekim) | 25.560 |
+| En iyi eşik 0,07 (Eylül-Ekim) | 3.868 (precision 0,54, recall 0,93) |
+
+![Maliyet eğrisi](reports/cost_curve.png)
+![Precision-Recall](reports/pr_curve.png)
+
+**Kalibrasyon:** Model olasılıkları sıralama için iyi ama tam kalibre değil. Orta bölgede gerçek risk tahminden yüksek, üst bölgede tahmin fazla iddialı (ör. tahmin 0,96 iken gerçek 0,89).
+
+![Kalibrasyon](reports/calibration.png)
+
+Eylül verisiyle Platt ve isotonic kalibratör öğrenip Ekim'de ölçtüm: Brier skoru ham modelde 0,00733, Platt'ta 0,00733, isotonic'te 0,00740; maliyet de anlamlı değişmedi. Kalibratör uygulanmadı. Olası neden: kalibratör verisinde yalnızca yaklaşık 50 bağımsız arıza olayı var (bir arıza ~24 pozitif satır üretiyor); bu bir tahmindir, doğrulanmadı.
+
+**Sınırlama:** Precision/recall saatlik satırlar üzerinden hesaplandı. Bir arıza birden fazla pozitif satır ürettiği için bu, "arızaların %93'ü yakalandı" anlamına gelmez. Olay bazlı değerlendirme henüz yapılmadı.
+
 ## Yapılacaklar
 
 - [x] Makineye göre ayırma testi (model makineleri ezberliyor mu?)
-- [ ] Eşik seçimi (yanlış alarm maliyeti vs kaçırılan arıza)
-- [ ] Kalibrasyon eğrisi
+- [x] Eşik seçimi (yanlış alarm maliyeti vs kaçırılan arıza)
+- [x] Kalibrasyon eğrisi
 - [ ] SHAP ile özellik katkısı
 - [ ] Test döneminde nihai değerlendirme
 
@@ -49,3 +71,5 @@ Bu sonuçlar sızıntı olmadığını **kanıtlamaz**; sadece bariz kaynakları
     python src/build_features.py
     python src/add_history_features.py
     python src/train_lead.py
+    python src/threshold_calibration.py
+    python src/calibrate.py
