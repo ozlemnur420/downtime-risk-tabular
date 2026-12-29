@@ -1,0 +1,17 @@
+# Sanal ortam
+.venv/
+
+# Python geçici dosyaları
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Ham veri (büyük dosyalar GitHub'a gitmesin)
+data/raw/
+
+# Gizli bilgiler
+.env
+
+data/processed/
