@@ -73,3 +73,18 @@ Eylül verisiyle Platt ve isotonic kalibratör öğrenip Ekim'de ölçtüm: Brie
     python src/train_lead.py
     python src/threshold_calibration.py
     python src/calibrate.py
+
+    ## Özellik katkısı (SHAP)
+
+Permütasyon tabanlı SHAP (400 satırlık dengeli örnek: 200 pozitif, 200 negatif; 24 saat uyarı süreli hedef). Ortalama |SHAP| sıralaması:
+
+1. `days_since_comp1..4` (son bileşen değişiminden bu yana geçen gün): ilk dört sıra
+2. `rotate_mean_3h`, `volt_mean_24h`, `vibration_mean_3h`: kısa vadeli sensör özetleri
+3. `age`: ikincil
+
+Hata sayısı özellikleri ilk 12'de yer almıyor.
+
+![SHAP bar](reports/shap_bar.png)
+![SHAP beeswarm](reports/shap_beeswarm.png)
+
+**Sınırlama:** SHAP modelin neye baktığını gösterir, arızanın gerçek nedenini değil; veri sentetiktir. Hesap yaklaşıktır (permütasyon açıklayıcı, küçük arka plan), yakın sıralamalar kesin değildir.
