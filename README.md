@@ -59,7 +59,7 @@ Eylül verisiyle Platt ve isotonic kalibratör öğrenip Ekim'de ölçtüm: Brie
 - [x] Makineye göre ayırma testi (model makineleri ezberliyor mu?)
 - [x] Eşik seçimi (yanlış alarm maliyeti vs kaçırılan arıza)
 - [x] Kalibrasyon eğrisi
-- [ ] SHAP ile özellik katkısı
+- [x] SHAP ile özellik katkısı
 - [ ] Test döneminde nihai değerlendirme
 
 ## Çalıştırma
@@ -88,3 +88,5 @@ Hata sayısı özellikleri ilk 12'de yer almıyor.
 ![SHAP beeswarm](reports/shap_beeswarm.png)
 
 **Sınırlama:** SHAP modelin neye baktığını gösterir, arızanın gerçek nedenini değil; veri sentetiktir. Hesap yaklaşıktır (permütasyon açıklayıcı, küçük arka plan), yakın sıralamalar kesin değildir.
+
+**Yön (beeswarm grafiğinden):** Bileşen son değişiminden bu yana geçen gün arttıkça risk artıyor (`days_since_comp1..4`). Genel olarak yüksek voltaj, titreşim ve basınç ile **düşük** devir (`rotate_mean_*`) riski artırıyor; yaşlı makineler ve `model4` dışındaki modeller daha riskli. Titreşimde bazı örnekler ters yönde, yani etki her durumda tek yönlü değil.
