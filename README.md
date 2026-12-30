@@ -46,6 +46,34 @@ Hedef: 24 saat uyarı süreli pencere (t+24 ... t+48 saat). Aşağıdaki sonuçl
 ![Maliyet eğrisi](reports/cost_curve.png)
 ![Precision-Recall](reports/pr_curve.png)
 
+## Olay bazlı değerlendirme (doğrulama: Eylül-Ekim)
+
+Saatlik precision/recall yerine bakım ekibinin sorusu ölçüldü: *her arızadan önce (25-48 saat önce) en az bir alarm geldi mi, kaç ayrı yanlış alarm oldu?* Ardışık alarm saatleri (aralarında ≤24 saat) tek alarm olayı sayıldı. Maliyet varsayımı (gerçek fabrikadan alınmadı): kaçırılan arıza = 50, yanlış alarm olayı = 1.
+
+| Eşik | Yakalanan arıza | Yanlış alarm olayı | Yanlış alarm / 100 makine-gün |
+|---|---|---|---|
+| 0,07 | 103/103 | 243 | 4,12 |
+| **0,50** | **102/103** | **71** | **1,20** |
+| 0,80 | 94/103 | 35 | 0,59 |
+| 0,95 | 69/103 | 11 | 0,19 |
+
+Hiç alarm vermemenin maliyeti 5.150, eşik 0,50'de 121. **Seçilen eşik: 0,50** (test dönemine bakmadan donduruldu). Not: 0,20-0,50 arasındaki maliyet farkı tek bir kaçırılan arızaya bağlı, yani bu aralık pratikte eşit; 103 olaylık küçük bir örnek. Önceki saatlik hesaptan gelen 0,07 eşiği olay bazında gereksiz çok yanlış alarm veriyordu ve terk edildi.
+
+## Olay bazlı değerlendirme (doğrulama: Eylül-Ekim)
+
+Saatlik precision/recall yerine bakım ekibinin sorusu ölçüldü: *her arızadan önce (25-48 saat önce) en az bir alarm geldi mi, kaç ayrı yanlış alarm oldu?* Ardışık alarm saatleri (aralarında ≤24 saat) tek alarm olayı sayıldı. Maliyet varsayımı (gerçek fabrikadan alınmadı): kaçırılan arıza = 50, yanlış alarm olayı = 1.
+
+| Eşik | Yakalanan arıza | Yanlış alarm olayı | Yanlış alarm / 100 makine-gün |
+|---|---|---|---|
+| 0,07 | 103/103 | 243 | 4,12 |
+| **0,50** | **102/103** | **71** | **1,20** |
+| 0,80 | 94/103 | 35 | 0,59 |
+| 0,95 | 69/103 | 11 | 0,19 |
+
+Hiç alarm vermemenin maliyeti 5.150, eşik 0,50'de 121. **Seçilen eşik: 0,50** (test dönemine bakmadan donduruldu). Not: 0,20-0,50 arasındaki maliyet farkı tek bir kaçırılan arızaya bağlı, yani bu aralık pratikte eşit; 103 olaylık küçük bir örnek. Önceki saatlik hesaptan gelen 0,07 eşiği olay bazında gereksiz çok yanlış alarm veriyordu ve terk edildi.
+
+Bu sonuç sentetik verinin ne kadar öğrenilebilir olduğunu gösterir; gerçek fabrika performansı olarak yorumlanmamalıdır.
+
 **Kalibrasyon:** Model olasılıkları sıralama için iyi ama tam kalibre değil. Orta bölgede gerçek risk tahminden yüksek, üst bölgede tahmin fazla iddialı (ör. tahmin 0,96 iken gerçek 0,89).
 
 ![Kalibrasyon](reports/calibration.png)
@@ -60,7 +88,8 @@ Eylül verisiyle Platt ve isotonic kalibratör öğrenip Ekim'de ölçtüm: Brie
 - [x] Eşik seçimi (yanlış alarm maliyeti vs kaçırılan arıza)
 - [x] Kalibrasyon eğrisi
 - [x] SHAP ile özellik katkısı
-- [ ] Test döneminde nihai değerlendirme
+  [x] Olay bazlı değerlendirme
+- [x] Test döneminde nihai değerlendirme
 
 ## Çalıştırma
 
