@@ -82,6 +82,34 @@ Eylül verisiyle Platt ve isotonic kalibratör öğrenip Ekim'de ölçtüm: Brie
 
 **Sınırlama:** Precision/recall saatlik satırlar üzerinden hesaplandı. Bir arıza birden fazla pozitif satır ürettiği için bu, "arızaların %93'ü yakalandı" anlamına gelmez. Olay bazlı değerlendirme henüz yapılmadı.
 
+## Kilitli test sonucu (Kasım-Aralık)
+
+Eşik (0,50) ve model ayarları doğrulama döneminde seçilip donduruldu (git geçmişinde test sonucundan önceki commit); model yalnızca Ocak-Ağustos verisiyle eğitildi. Test dönemine tek seferde bakıldı, sonuç sonrası hiçbir şey değiştirilmedi.
+
+| | Doğrulama | Test |
+|---|---|---|
+| Satır bazlı PR-AUC (rastgele ≈ 0,018) | 0,806 | 0,847 |
+| Yakalanan arıza | 102/103 (%99,0) | 102/104 (%98,1) |
+| Yanlış alarm olayı | 71 | 67 |
+| Yanlış alarm / 100 makine-gün | 1,20 | 1,15 |
+
+Test maliyeti (50:1 varsayımıyla) 167; hiç alarm vermemenin maliyeti 5.200. Doğrulamadaki 121'e göre fark, 1 yerine 2 arızanın kaçırılmasından geliyor; ~100 olaylık örnekte bu fark anlamlı değil.
+
+## Kilitli test sonucu (Kasım-Aralık)
+
+Eşik (0,50) ve model ayarları doğrulama döneminde seçilip donduruldu (git geçmişinde test sonucundan önceki commit); model yalnızca Ocak-Ağustos verisiyle eğitildi. Test dönemine tek seferde bakıldı, sonuç sonrası hiçbir şey değiştirilmedi.
+
+| | Doğrulama | Test |
+|---|---|---|
+| Satır bazlı PR-AUC (rastgele ≈ 0,018) | 0,806 | 0,847 |
+| Yakalanan arıza | 102/103 (%99,0) | 102/104 (%98,1) |
+| Yanlış alarm olayı | 71 | 67 |
+| Yanlış alarm / 100 makine-gün | 1,20 | 1,15 |
+
+Test maliyeti (50:1 varsayımıyla) 167; hiç alarm vermemenin maliyeti 5.200. Doğrulamadaki 121'e göre fark, 1 yerine 2 arızanın kaçırılmasından geliyor; ~100 olaylık örnekte bu fark anlamlı değil.
+
+**Yorum ve sınırlar:** Sonuç, modelin ve eşiğin zaman içinde tutarlı olduğunu gösterir. Veri sentetiktir ve arıza öncesi bozulma simülatör tarafından tutarlı kurallarla üretilmiş olabilir; bu nedenle %98-99 yakalama oranı gerçek bir fabrikadaki performansı temsil etmez. Veri setinde yapay bir izin (artefakt) bulunmadığı kanıtlanmış değildir.
+
 ## Yapılacaklar
 
 - [x] Makineye göre ayırma testi (model makineleri ezberliyor mu?)
@@ -93,15 +121,14 @@ Eylül verisiyle Platt ve isotonic kalibratör öğrenip Ekim'de ölçtüm: Brie
 
 ## Çalıştırma
 
-    python -m venv .venv
-    .venv\Scripts\Activate.ps1
-    pip install -r requirements.txt
     python src/make_target.py
     python src/build_features.py
     python src/add_history_features.py
-    python src/train_lead.py
     python src/threshold_calibration.py
     python src/calibrate.py
+    python src/event_eval.py
+    python src/shap_analysis.py
+    python src/final_test.py
 
     ## Özellik katkısı (SHAP)
 
